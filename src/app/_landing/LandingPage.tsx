@@ -1,12 +1,13 @@
 import { getPromo, type Lang } from "@/content";
 import { LandingProvider } from "@/components/promo/LandingContext";
 import RevealObserver from "@/components/promo/RevealObserver";
-import { PromoNav, Work } from "@/components/promo/sections";
+import { FinalCta, PromoNav, Work } from "@/components/promo/sections";
 
 /**
- * La home ("/" y "/en"): solo el header y el grid de proyectos. El resto
- * del contenido vive en la página del estudio (StudioPage, /estudio y
- * /en/studio). El texto sale de src/content/promo.ts y promo.en.ts.
+ * La home ("/" y "/en"): header, grid de proyectos y el bloque de contacto
+ * con el footer (el mismo que cierra el estudio). El resto del contenido
+ * vive en la página del estudio (StudioPage, /estudio y /en/studio). El
+ * texto sale de src/content/promo.ts y promo.en.ts.
  */
 export default function LandingPage({ lang }: { lang: Lang }) {
   const c = getPromo(lang);
@@ -15,6 +16,7 @@ export default function LandingPage({ lang }: { lang: Lang }) {
       <PromoNav c={c} lang={lang} page="home" />
       <main>
         <Work c={c} lang={lang} />
+        <FinalCta c={c} lang={lang} />
       </main>
       <RevealObserver />
     </LandingProvider>

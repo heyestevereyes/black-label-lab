@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { PromoContent } from "@/content/promo";
 import type { Lang } from "@/content";
 import LangSwitch from "@/components/promo/LangSwitch";
-import { LANG_PATH, STUDIO_PATH, type LandingPageKind } from "@/content";
+import { LANG_PATH, type LandingPageKind } from "@/content";
 import { projects } from "@/data/projects";
 import PixelMascot from "@/components/PixelMascot";
 import CtaButton from "@/components/promo/CtaButton";
@@ -75,8 +75,9 @@ const NAV_SEP = "select-none font-satoshi text-[15px] text-[#141414]/25 md:text-
 export function PromoNav({ c, lang, page = "home" }: SectionProps & { page?: LandingPageKind }) {
   const home = LANG_PATH[lang];
   // En la home el grid está justo abajo; desde el estudio, Trabajo regresa a la home.
+  // Las dos páginas terminan con el bloque de contacto (#agendar).
   const workHref = page === "home" ? "#proyectos" : home;
-  const contactHref = page === "studio" ? "#agendar" : `${STUDIO_PATH[lang]}#agendar`;
+  const contactHref = "#agendar";
   return (
     <header className={`${BLEED} grid grid-cols-1 items-center gap-y-4 pb-6 pt-6 md:grid-cols-2 md:gap-x-8 md:pb-8 md:pt-8`}>
       <a href={home} className="promo-focus justify-self-start rounded-[6px]">
