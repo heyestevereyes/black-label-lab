@@ -644,17 +644,35 @@ interface FinalCtaViewProps {
    * footer (Lucky Mob).
    */
   align?: "center" | "left";
+  /**
+   * ink: gris muy oscuro, con aire debajo (portafolio).
+   * black: negro puro (--bg-dark) y poco espacio abajo, porque el footer
+   * negro va pegado justo después (Lucky Mob).
+   */
+  tone?: "ink" | "black";
 }
 
 /** Bloque oscuro final: título, botones y el footer debajo. */
-export function FinalCtaView({ id, title, subtitle, actions, mascot = false, footer, align = "center" }: FinalCtaViewProps) {
+export function FinalCtaView({
+  id,
+  title,
+  subtitle,
+  actions,
+  mascot = false,
+  footer,
+  align = "center",
+  tone = "ink",
+}: FinalCtaViewProps) {
   const left = align === "left";
+  const black = tone === "black";
   return (
-    <section id={id} className="bg-ink text-white">
-      <div className={`${left ? BLEED : CONTAINER} pb-10 pt-20 md:pt-28`}>
+    <section id={id} className={`${black ? "bg-dark" : "bg-ink"} text-white`}>
+      <div className={`${left ? BLEED : CONTAINER} pb-10 pt-20 md:pt-28 ${black ? "md:pb-12" : ""}`}>
         <div
           data-reveal
-          className={`flex flex-col ${left ? "items-start text-left" : "items-center text-center"} ${footer ? "" : "pb-10 md:pb-16"}`}
+          className={`flex flex-col ${left ? "items-start text-left" : "items-center text-center"} ${
+            footer || black ? "" : "pb-10 md:pb-16"
+          }`}
         >
           {mascot && <span aria-hidden className="block"><PixelMascot size={72} /></span>}
           <h2 className={`m-0 ${mascot ? "mt-8 " : ""}max-w-[14ch] font-satoshi text-[clamp(40px,7vw,88px)] font-medium leading-[0.98] tracking-[-0.045em]`}>
@@ -681,6 +699,7 @@ export function FinalCta({ c }: SectionProps) {
       title={f.title}
       subtitle={f.subtitle}
       align="left"
+      tone="black"
       actions={
         <>
           <CtaButton tipo="llamada" seccion="final" label={f.ctaCall} size="lg" variant="light" />
@@ -696,10 +715,11 @@ export function FinalCta({ c }: SectionProps) {
     que el header, el grid y "What we do". */
 export function SiteFooter({ c, mobileBar = false }: SectionProps & { mobileBar?: boolean }) {
   return (
-    <div className="bg-ink text-white">
-      {/* mobileBar: en móvil deja debajo el alto de la barra fija de WhatsApp,
-          dentro del fondo oscuro. */}
-      <div className={`${BLEED} pt-10 md:pb-10 md:pt-12 ${mobileBar ? "pb-[124px]" : "pb-10"}`}>
+    <div className="bg-dark text-white">
+      {/* Pegado al bloque de contacto (mismo negro): poco espacio arriba.
+          mobileBar: en móvil deja debajo el alto de la barra fija de
+          WhatsApp, dentro del fondo oscuro. */}
+      <div className={`${BLEED} pt-6 md:pb-10 md:pt-8 ${mobileBar ? "pb-[124px]" : "pb-10"}`}>
         <StudioFooter c={c} standalone />
       </div>
     </div>

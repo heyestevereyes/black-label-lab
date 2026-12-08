@@ -15,6 +15,9 @@
   --bg-primary: #eeefef;
   --bg-elevated: #e2e3e1;
   --text-primary: #141414;
+  /* Fondo de los bloques oscuros (contacto y footer de Lucky Mob). Separado
+     de --text-primary para no cambiar el color del texto al tocarlo. */
+  --bg-dark: #000000;
   --text-secondary: #6b6b6b;
   --dot-color: rgba(20, 20, 20, 0.08);
   --border-subtle: rgba(20, 20, 20, 0.1);
