@@ -89,8 +89,11 @@ export default function WorkGallery({
   labels,
   cta,
   layout = "two",
+  eager = false,
 }: {
   projects: LightboxProject[];
+  /** La galería abre la página: las portadas de la primera fila cargan con prioridad. */
+  eager?: boolean;
   labels: GalleryLabels;
   /** Botones del CTA al final de cada caso. */
   cta: ReactNode;
@@ -109,7 +112,17 @@ export default function WorkGallery({
             delay={(i % 2) * 90}
             isolate={false}
             aspect={grid.aspect}
-            media={<Image src={p.cover} alt="" fill sizes={grid.sizes} quality={90} className="promo-work-img object-cover" />}
+            media={
+              <Image
+                src={p.cover}
+                alt=""
+                fill
+                sizes={grid.sizes}
+                quality={90}
+                priority={eager && i < 2}
+                className="promo-work-img object-cover"
+              />
+            }
             overlay={
               <span
                 aria-hidden

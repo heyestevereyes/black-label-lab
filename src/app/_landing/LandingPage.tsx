@@ -26,13 +26,15 @@ export default function LandingPage({ lang }: { lang: Lang }) {
   return (
     <LandingProvider lang={lang}>
       <PromoNav c={c} lang={lang} />
+      {/* Orden: el trabajo primero, justo debajo del nav; después el hero,
+          los logos y Cómo funciona. */}
       <main>
+        <Work c={c} lang={lang} first />
         <Hero c={c} lang={lang} />
         <Logos c={c} lang={lang} />
         <StepsSection c={c} />
         <Services c={c} lang={lang} />
         <Benefits c={c} lang={lang} />
-        <Work c={c} lang={lang} />
         <About c={c} lang={lang} />
         <Testimonials c={c} lang={lang} />
         <FaqSection c={c} lang={lang} />

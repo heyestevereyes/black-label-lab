@@ -118,6 +118,12 @@ interface HeroViewProps {
    * portrait: texto ancho y la foto vertical (4:5) a la derecha.
    */
   layout?: "reel" | "portrait";
+  /**
+   * true cuando el hero abre la página (portafolio): lleva el espacio de
+   * arriba bajo el nav. En la landing va después del trabajo, cuyo espacio
+   * inferior ya lo separa.
+   */
+  first?: boolean;
 }
 
 const HERO_GRID = {
@@ -133,6 +139,7 @@ export function Hero({ c }: SectionProps) {
       title={h.title}
       subtitle={h.subtitle}
       trust={h.trust}
+      first={false}
       media={<ReelVideo label={h.reelLabel} />}
       actions={
         <>
@@ -144,9 +151,9 @@ export function Hero({ c }: SectionProps) {
   );
 }
 
-export function HeroView({ eyebrow, title, subtitle, actions, trust, media, layout = "reel" }: HeroViewProps) {
+export function HeroView({ eyebrow, title, subtitle, actions, trust, media, layout = "reel", first = true }: HeroViewProps) {
   return (
-    <section className={`${CONTAINER} pb-16 pt-8 md:pb-24 md:pt-14`}>
+    <section className={`${CONTAINER} pb-16 md:pb-24 ${first ? "pt-8 md:pt-14" : "pt-0"}`}>
       {/* Escritorio: texto y visual lado a lado, centrados entre sí en
           vertical (proporciones en HERO_GRID). Por debajo de lg el visual
           pasa abajo. */}
@@ -418,7 +425,7 @@ export function GlassCards({ eyebrow, title, items }: { eyebrow: string; title: 
 }
 
 /* ── 6. Trabajo reciente ── */
-export function Work({ c, lang }: SectionProps) {
+export function Work({ c, lang, first = false }: SectionProps & { first?: boolean }) {
   const w = c.work;
   const items: LightboxProject[] = w.slugs
     .map((slug) => projects.find((p) => p.slug === slug))
@@ -433,13 +440,17 @@ export function Work({ c, lang }: SectionProps) {
     }));
 
   return (
-    <section id="proyectos" className={`${CONTAINER} ${SECTION} scroll-mt-16 pt-0 md:pt-0`}>
+    <section
+      id="proyectos"
+      className={`${CONTAINER} ${SECTION} scroll-mt-16 ${first ? "pt-8 md:pt-14" : "pt-0 md:pt-0"}`}
+    >
       <div data-reveal>
         <Eyebrow>{w.eyebrow}</Eyebrow>
         <SectionTitle text={w.title} />
       </div>
       <WorkGallery
         projects={items}
+        eager={first}
         labels={{ cardCta: w.cardCta, ...w.lightbox }}
         cta={
           <>
