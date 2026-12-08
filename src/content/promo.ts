@@ -297,31 +297,30 @@ export const promo = {
     ctaWhatsapp: "Message us on WhatsApp",
   },
 
-  // "What we do" (home, entre el contacto y el footer). En inglés en los dos
-  // idiomas a propósito: así se pidió, tal cual.
+  // "What we do" (home, entre el grid y el contacto).
   whatWeDo: {
     eyebrow: "WHAT WE DO",
-    title: "STRATEGY, INNOVATION, AND EXPRESSION BUILT FROM THE STREET UP.",
+    title: "BRAND AND PRODUCT WORK ROOTED IN HOW PEOPLE REALLY LIVE.",
     items: [
       {
-        title: "CULTURAL INTELLIGENCE",
-        text: "Insight from real conversations, lived behavior, and the people shaping what's next.",
+        title: "CULTURAL INSIGHT",
+        text: "Understanding shaped by real conversations, everyday behavior, and the people defining what comes next.",
       },
       {
         title: "BRAND STRATEGY",
-        text: "Positioning, story, architecture, and the hard choices that help a brand move with clarity and conviction.",
+        text: "Positioning, narrative, and structure that give a brand direction and conviction.",
       },
       {
-        title: "INNOVATION",
-        text: "New products, occasions, and experiences shaped by real behavior, unmet needs, and emerging rituals.",
+        title: "PRODUCT INNOVATION",
+        text: "New products, moments, and experiences built around real needs and emerging habits.",
       },
       {
         title: "IDENTITY & PACKAGING",
-        text: "Brand systems designed to work in hand, on shelf, on screen, and out in the real world.",
+        text: "Visual systems built to hold up in hand, on shelf, on screen, and in the real world.",
       },
       {
-        title: "CAMPAIGN & BRAND WORLDS",
-        text: "Campaigns, content, motion, and experiences people can see, feel, and step into.",
+        title: "CAMPAIGNS & BRAND WORLDS",
+        text: "Campaigns, content, and motion that people can see, feel, and step into.",
       },
     ],
   },
