@@ -84,11 +84,27 @@ export const landingViewport: Viewport = {
   themeColor: "#eeefef",
 };
 
-export function LandingDocument({ lang, children }: { lang: Lang; children: ReactNode }) {
+/**
+ * serifAccent: las palabras entre *asteriscos* van en Instrument Serif
+ * itálica (portafolio). Lucky Mob (home y estudio) no usa esa serif: ahí
+ * el acento es Satoshi, igual que el resto del título (promo.css,
+ * .promo-plain-accent).
+ */
+export function LandingDocument({
+  lang,
+  serifAccent = true,
+  children,
+}: {
+  lang: Lang;
+  serifAccent?: boolean;
+  children: ReactNode;
+}) {
   return (
     <html lang={lang}>
       <body
-        className={`${satoshi.variable} ${spaceMono.variable} ${instrumentSerif.variable} font-satoshi antialiased`}
+        className={`${satoshi.variable} ${spaceMono.variable} ${instrumentSerif.variable} font-satoshi antialiased${
+          serifAccent ? "" : " promo-plain-accent"
+        }`}
       >
         {children}
         <Analytics />

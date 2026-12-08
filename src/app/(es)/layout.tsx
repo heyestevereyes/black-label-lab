@@ -6,5 +6,9 @@ export const metadata = landingMetadata("es");
 export const viewport = landingViewport;
 
 export default function SpanishLayout({ children }: { children: ReactNode }) {
-  return <LandingDocument lang="es">{children}</LandingDocument>;
+  return (
+    <LandingDocument lang="es" serifAccent={false}>
+      {children}
+    </LandingDocument>
+  );
 }
