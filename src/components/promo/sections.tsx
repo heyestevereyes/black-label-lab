@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { PromoContent } from "@/content/promo";
 import type { Lang } from "@/content";
 import LangSwitch from "@/components/promo/LangSwitch";
+import { LANG_PATH, STUDIO_PATH, type LandingPageKind } from "@/content";
 import { projects } from "@/data/projects";
 import PixelMascot from "@/components/PixelMascot";
 import CtaButton from "@/components/promo/CtaButton";
@@ -14,6 +15,7 @@ import type { BenefitIcon } from "@/content/promo";
 import WorkGallery, { type LightboxItem, type LightboxProject } from "@/components/promo/WorkGallery";
 import { DEFAULT_VIDEO_ASPECT_RATIO, type Project } from "@/types/project";
 import { publicImageSize } from "@/lib/imageSize";
+import { SITE_NAME } from "@/data/site";
 
 /*
   Secciones de la landing, en el orden del brief. Cada una recibe el texto
@@ -40,12 +42,6 @@ interface SectionProps {
    propósito: en una landing de campaña no se saca al visitante. */
 const WORDMARK = { src: "/luckymoblogo.svg", alt: "Lucky Mob", width: 286, height: 44 } as const;
 
-function Logo({ className = "" }: { className?: string }) {
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img {...WORDMARK} alt={WORDMARK.alt} className={`block h-[17px] w-auto shrink-0 md:h-[22px] ${className}`} />
-  );
-}
 
 /* ── Navegación: marca a la izquierda, acciones a la derecha. ── */
 export function SiteNav({ brand, children }: { brand: ReactNode; children: ReactNode }) {
@@ -62,44 +58,59 @@ export function SiteNav({ brand, children }: { brand: ReactNode; children: React
   );
 }
 
-/* Landing: logo y navegación en texto plano (Trabajo | Contacto | ES / EN).
-   Los CTA de llamada y WhatsApp viven en el hero, en el bloque final y,
-   en móvil, en la barra fija de abajo. */
+/* ── Header de la landing (home y estudio) ──
+   Split real 50/50 desde md: grid de dos columnas iguales, el wordmark
+   grande alineado a la izquierda en la primera y la navegación alineada a
+   la derecha en la segunda. En móvil se apila: wordmark arriba y la
+   navegación debajo, a la izquierda.
+
+   Mismo gutter que el grid de proyectos (BLEED), sin contenedor angosto.
+   No es sticky: con el wordmark grande ocuparía demasiada pantalla. */
+export const BLEED = "w-full px-4 md:px-8";
+
 const NAV_LINK =
   "promo-focus rounded px-1 py-1 font-satoshi text-[15px] font-medium text-[#141414]/70 transition-colors hover:text-ink md:text-[16px]";
 const NAV_SEP = "select-none font-satoshi text-[15px] text-[#141414]/25 md:text-[16px]";
 
-export function PromoNav({ c, lang }: SectionProps) {
+export function PromoNav({ c, lang, page = "home" }: SectionProps & { page?: LandingPageKind }) {
+  const home = LANG_PATH[lang];
+  // En la home el grid está justo abajo; desde el estudio, Trabajo regresa a la home.
+  const workHref = page === "home" ? "#proyectos" : home;
+  const contactHref = page === "studio" ? "#agendar" : `${STUDIO_PATH[lang]}#agendar`;
   return (
-    <SiteNav brand={<Logo />}>
-      <nav aria-label={c.nav.label}>
-        <ul className="m-0 flex list-none items-center gap-1.5 p-0 md:gap-2">
-          <li>
-            <a href="#proyectos" className={NAV_LINK}>
-              {c.nav.work}
-            </a>
-          </li>
-          <li aria-hidden className={NAV_SEP}>
-            |
-          </li>
-          <li>
-            <a href="#agendar" className={NAV_LINK}>
-              {c.nav.contact}
-            </a>
-          </li>
-        </ul>
-      </nav>
-      {/* Idioma: desde sm, separado por la misma barra. En móvil no cabe
-          junto a los enlaces y queda en el footer. */}
-      <span aria-hidden className={`hidden sm:inline ${NAV_SEP} md:ml-0.5`}>
-        |
-      </span>
-      <LangSwitch
-        lang={lang}
-        label={c.nav.langLabel}
-        className="hidden sm:flex !font-satoshi !text-[15px] !font-medium !tracking-normal md:!text-[16px]"
-      />
-    </SiteNav>
+    <header className={`${BLEED} grid grid-cols-1 items-center gap-y-4 pb-6 pt-6 md:grid-cols-2 md:gap-x-8 md:pb-8 md:pt-8`}>
+      <a href={home} className="promo-focus justify-self-start rounded-[6px]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img {...WORDMARK} alt={WORDMARK.alt} className="block h-auto w-[62vw] max-w-[560px] md:w-[min(34vw,560px)]" />
+      </a>
+      <div className="flex items-center gap-1.5 justify-self-start md:gap-2 md:justify-self-end">
+        <nav aria-label={c.nav.label}>
+          <ul className="m-0 flex list-none items-center gap-1.5 p-0 md:gap-2">
+            <li>
+              <a href={workHref} className={NAV_LINK}>
+                {c.nav.work}
+              </a>
+            </li>
+            <li aria-hidden className={NAV_SEP}>
+              |
+            </li>
+            <li>
+              <a href={contactHref} className={NAV_LINK}>
+                {c.nav.contact}
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <span aria-hidden className={NAV_SEP}>
+          |
+        </span>
+        <LangSwitch
+          lang={lang}
+          label={c.nav.langLabel}
+          className="flex !font-satoshi !text-[15px] !font-medium !tracking-normal md:!text-[16px]"
+        />
+      </div>
+    </header>
   );
 }
 
@@ -131,7 +142,7 @@ const HERO_GRID = {
   portrait: "grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:gap-16",
 } as const;
 
-export function Hero({ c }: SectionProps) {
+export function Hero({ c, first = true }: SectionProps & { first?: boolean }) {
   const h = c.hero;
   return (
     <HeroView
@@ -139,7 +150,7 @@ export function Hero({ c }: SectionProps) {
       title={h.title}
       subtitle={h.subtitle}
       trust={h.trust}
-      first={false}
+      first={first}
       media={<ReelVideo label={h.reelLabel} />}
       actions={
         <>
@@ -425,7 +436,7 @@ export function GlassCards({ eyebrow, title, items }: { eyebrow: string; title: 
 }
 
 /* ── 6. Trabajo reciente ── */
-export function Work({ c, lang, first = false }: SectionProps & { first?: boolean }) {
+export function Work({ c, lang }: SectionProps) {
   const w = c.work;
   const items: LightboxProject[] = w.slugs
     .map((slug) => projects.find((p) => p.slug === slug))
@@ -439,18 +450,17 @@ export function Work({ c, lang, first = false }: SectionProps & { first?: boolea
       items: lightboxItems(p),
     }));
 
+  // La home: solo el grid, con el mismo gutter que el header. El h1 no
+  // se ve; nombra la página para lectores de pantalla y buscadores.
   return (
-    <section
-      id="proyectos"
-      className={`${CONTAINER} ${SECTION} scroll-mt-16 ${first ? "pt-8 md:pt-14" : "pt-0 md:pt-0"}`}
-    >
-      <div data-reveal>
-        <Eyebrow>{w.eyebrow}</Eyebrow>
-        <SectionTitle text={w.title} />
-      </div>
+    <section id="proyectos" className={`${BLEED} scroll-mt-4 pb-16 md:pb-24`}>
+      <h1 className="sr-only">
+        {SITE_NAME}: {w.eyebrow}
+      </h1>
       <WorkGallery
         projects={items}
-        eager={first}
+        cards="overlay"
+        eager
         labels={{ cardCta: w.cardCta, ...w.lightbox }}
         cta={
           <>

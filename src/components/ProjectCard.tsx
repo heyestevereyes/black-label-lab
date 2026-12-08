@@ -1,7 +1,8 @@
 import Image from "next/image";
-// Link de next-intl: añade el prefijo de idioma solo, así /proyectos/kapital
-// se resuelve a /es/... o /en/... según la ruta activa.
-import { Link } from "@/i18n/navigation";
+import type { Ref } from "react";
+// Con href la tarjeta es un <a> normal (sin el Link de next-intl ni el de
+// Next, que sumaban 9 a 12 kB de JavaScript a la página). En la home es un
+// botón que abre el lightbox.
 
 export interface ProjectCardProps {
   title: string;
@@ -9,7 +10,16 @@ export interface ProjectCardProps {
   mockupImage: string;
   /** Portada animada opcional; mockupImage queda como póster. */
   mockupVideo?: string;
-  href: string;
+  /**
+   * A dónde lleva la tarjeta. Sin href, la tarjeta es un botón y usa
+   * onClick (la home abre el lightbox del proyecto).
+   */
+  href?: string;
+  onClick?: () => void;
+  buttonRef?: Ref<HTMLButtonElement>;
+  /** Carga prioritaria (tarjetas visibles al abrir la página). */
+  priority?: boolean;
+  sizes?: string;
   /** Optional CSS background painted behind the artwork */
   backgroundStyle?: string;
   /** Black scrim over the artwork (Figma), keeps overlaid text legible */
@@ -22,25 +32,29 @@ export default function ProjectCard({
   mockupImage,
   mockupVideo,
   href,
+  onClick,
+  buttonRef,
+  priority = false,
+  sizes = "(max-width: 1023px) 100vw, 50vw",
   backgroundStyle,
   overlayOpacity = 0,
 }: ProjectCardProps) {
-  return (
-    <Link
-      href={href}
-      aria-label={`${title} — ${tags}`}
-      className="group relative block w-full overflow-hidden rounded-lg
-                 border border-[#161616] aspect-[892/528]
+  const className = `group relative block w-full overflow-hidden rounded-lg
+                 border border-[#161616] aspect-[892/528] text-left
                  focus:outline-none focus-visible:ring-2 focus-visible:ring-accent
-                 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-      style={backgroundStyle ? { background: backgroundStyle } : undefined}
-    >
+                 focus-visible:ring-offset-2 focus-visible:ring-offset-surface`;
+  const style = backgroundStyle ? { background: backgroundStyle } : undefined;
+  const label = `${title}, ${tags}`;
+  const body = (
+    <>
       {/* Artwork — cropped to the card box, never stretched */}
       <Image
         src={mockupImage}
         alt=""
         fill
-        sizes="(max-width: 1023px) 100vw, 50vw"
+        sizes={sizes}
+        quality={90}
+        priority={priority}
         className="object-cover transition-transform duration-500 ease-out
                    group-hover:scale-[1.02]"
       />
@@ -91,6 +105,19 @@ export default function ProjectCard({
           {tags}
         </p>
       </div>
-    </Link>
+    </>
+  );
+
+  if (!href) {
+    return (
+      <button ref={buttonRef} type="button" aria-haspopup="dialog" aria-label={label} onClick={onClick} className={className} style={style}>
+        {body}
+      </button>
+    );
+  }
+  return (
+    <a href={href} aria-label={label} className={className} style={style}>
+      {body}
+    </a>
   );
 }

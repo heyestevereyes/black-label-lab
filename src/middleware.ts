@@ -22,7 +22,8 @@ import { DOMAINS, normalizeHost, PORTFOLIO_URL, siteForHost } from "@/data/site"
     /es/proyectos/kapital             → /#kapital   (abre el lightbox)
     /en/proyectos/kapital             → /en#kapital
     cualquier otra /en/*              → /en
-    /en                               → se sirve (landing en inglés)
+    /en y /en/studio                  → se sirven (home y estudio en inglés)
+    /estudio                          → se sirve (estudio en español)
 
   Si el proyecto no está en la landing, se va a la sección de trabajo
   (#proyectos). Se usa middleware y no redirects() de next.config porque
@@ -46,7 +47,7 @@ function reynoRedirect(pathname: string): string | null {
 
   const [, lang, rest = ""] = locale;
   const base = lang === "en" ? "/en" : "/";
-  if (lang === "en" && rest === "") return null;
+  if (lang === "en" && (rest === "" || rest === "studio")) return null;
 
   const project = rest.match(/^proyectos\/([^/]+)\/?$/);
   if (project) {

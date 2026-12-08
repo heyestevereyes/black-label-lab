@@ -87,10 +87,8 @@ export const landingViewport: Viewport = {
 export function LandingDocument({ lang, children }: { lang: Lang; children: ReactNode }) {
   return (
     <html lang={lang}>
-      {/* pb en móvil: reserva el alto de la barra fija de WhatsApp. */}
       <body
-        className={`${satoshi.variable} ${spaceMono.variable} ${instrumentSerif.variable} font-satoshi antialiased
-                    pb-[84px] md:pb-0`}
+        className={`${satoshi.variable} ${spaceMono.variable} ${instrumentSerif.variable} font-satoshi antialiased`}
       >
         {children}
         <Analytics />

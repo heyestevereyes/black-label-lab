@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Accented } from "@/components/promo/ui";
 import { Arrow, LightboxShell, MediaCard, useLightbox } from "@/components/promo/lightbox";
+import ProjectCard from "@/components/ProjectCard";
 
 /*
   "Trabajo reciente": tarjetas que abren un lightbox dentro de la landing en
@@ -90,8 +91,14 @@ export default function WorkGallery({
   cta,
   layout = "two",
   eager = false,
+  cards = "media",
 }: {
   projects: LightboxProject[];
+  /**
+   * media: marco blanco con título y tags debajo (portafolio).
+   * overlay: ProjectCard, con título y tags sobre la imagen (home).
+   */
+  cards?: "media" | "overlay";
   /** La galería abre la página: las portadas de la primera fila cargan con prioridad. */
   eager?: boolean;
   labels: GalleryLabels;
@@ -102,6 +109,41 @@ export default function WorkGallery({
   const lb = useLightbox(projects.map((p) => p.slug));
   const w = labels;
   const grid = LAYOUTS[layout];
+
+  if (cards === "overlay") {
+    return (
+      <>
+        <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2 md:gap-6">
+          {projects.map((p, i) => (
+            <li key={p.slug} data-reveal style={{ transitionDelay: `${(i % 2) * 90}ms` }}>
+              <ProjectCard
+                title={p.name}
+                tags={p.type}
+                mockupImage={p.cover}
+                onClick={() => lb.open(i)}
+                buttonRef={lb.cardRef(i)}
+                priority={eager && i < 2}
+                sizes="(min-width: 768px) 50vw, 100vw"
+              />
+            </li>
+          ))}
+        </ul>
+        {lb.index !== null &&
+          createPortal(
+            <Lightbox
+              projects={projects}
+              labels={labels}
+              cta={cta}
+              index={lb.index}
+              onClose={lb.close}
+              onPrev={() => lb.go(-1)}
+              onNext={() => lb.go(1)}
+            />,
+            document.body
+          )}
+      </>
+    );
+  }
 
   return (
     <>

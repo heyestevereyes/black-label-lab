@@ -21,6 +21,8 @@ const WHATSAPP_MESSAGE =
 export const promo = {
   meta: {
     title: "Branding y sitios web para negocios que quieren crecer | Lucky Mob",
+    // Título de /estudio (la página con todo lo que no es el grid).
+    studioTitle: "Estudio | Lucky Mob",
     description:
       "Diseño estratégico de marca y sitios web para negocios que quieren crecer. Precio cerrado, proceso claro y atención al detalle. Agenda una llamada de 15 minutos.",
     // Imagen para compartir en redes, 1200 x 630.

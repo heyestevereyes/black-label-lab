@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState, type MouseEvent } from "react";
-import { LANG_PATH, LANGS, type Lang } from "@/content";
+import { LANGS, type Lang } from "@/content";
+import { useLanding } from "@/components/promo/LandingContext";
 
 const NAMES: Record<Lang, string> = { es: "Español", en: "English" };
 
@@ -26,6 +27,8 @@ export default function LangSwitch({
   tone?: "light" | "dark";
   className?: string;
 }) {
+  // Misma página en el otro idioma: la home lleva a la home y el estudio al estudio.
+  const LANG_PATH = useLanding().paths;
   const [search, setSearch] = useState("");
   useEffect(() => setSearch(window.location.search), []);
 
