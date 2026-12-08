@@ -22,7 +22,7 @@ import { publicImageSize } from "@/lib/imageSize";
   Las que también usa el portafolio (/esteve-portfolio) están partidas en
   dos: una vista genérica que recibe textos y botones por props (SiteNav,
   HeroView, LogoStrip, GlassCards, AboutView, FinalCtaView) y la envoltura
-  de la landing que le pasa el contenido de Reyno (PromoNav, Hero, Logos...). Las que llevan data-reveal entran con una
+  de la landing que le pasa el contenido de Lucky Mob (PromoNav, Hero, Logos...). Las que llevan data-reveal entran con una
   animación suave al hacer scroll (RevealObserver + promo.css); el hero no,
   porque está en pantalla desde el inicio.
 */
@@ -34,15 +34,16 @@ interface SectionProps {
   lang: Lang;
 }
 
-/* ── Logo de Reyno: envolvente negra como en el navbar del sitio. ──
-   Sin enlace a propósito: en una landing de campaña no se saca al
-   visitante hacia el home. */
+/* ── Wordmark de Lucky Mob (public/luckymoblogo.svg, negro, 286x44). ──
+   width y height le dan al navegador la proporción (6.5:1); el alto lo
+   fija la clase y el ancho sale solo, así nunca se deforma. Sin enlace a
+   propósito: en una landing de campaña no se saca al visitante. */
+const WORDMARK = { src: "/luckymoblogo.svg", alt: "Lucky Mob", width: 286, height: 44 } as const;
+
 function Logo({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center rounded-[10px] bg-ink px-[14px] py-[9px] ${className}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/reyno-logo-white.svg" alt="Reyno Studio" width={172} height={47} className="block h-[22px] w-auto" />
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img {...WORDMARK} alt={WORDMARK.alt} className={`block h-[17px] w-auto shrink-0 md:h-[22px] ${className}`} />
   );
 }
 
@@ -61,22 +62,43 @@ export function SiteNav({ brand, children }: { brand: ReactNode; children: React
   );
 }
 
-/* Landing: logo, selector de idioma y CTA. */
+/* Landing: logo y navegación en texto plano (Trabajo | Contacto | ES / EN).
+   Los CTA de llamada y WhatsApp viven en el hero, en el bloque final y,
+   en móvil, en la barra fija de abajo. */
+const NAV_LINK =
+  "promo-focus rounded px-1 py-1 font-satoshi text-[15px] font-medium text-[#141414]/70 transition-colors hover:text-ink md:text-[16px]";
+const NAV_SEP = "select-none font-satoshi text-[15px] text-[#141414]/25 md:text-[16px]";
+
 export function PromoNav({ c, lang }: SectionProps) {
   return (
     <SiteNav brand={<Logo />}>
-          {/* Selector de idioma: desde sm. En móvil no cabe junto al botón
-              de llamada y queda solo en el footer. */}
-          <LangSwitch lang={lang} label={c.nav.langLabel} className="mr-2 hidden sm:flex" />
-          {/* En móvil se oculta: ahí ya está la barra fija de WhatsApp. */}
-          <CtaButton
-            tipo="whatsapp"
-            seccion="nav"
-            variant="outline"
-            label={c.nav.ctaWhatsapp}
-            className="!hidden !h-11 !px-4 !text-[15px] md:!inline-flex"
-          />
-          <CtaButton tipo="llamada" seccion="nav" label={c.nav.cta} className="!h-11 !px-4 !text-[15px]" />
+      <nav aria-label={c.nav.label}>
+        <ul className="m-0 flex list-none items-center gap-1.5 p-0 md:gap-2">
+          <li>
+            <a href="#proyectos" className={NAV_LINK}>
+              {c.nav.work}
+            </a>
+          </li>
+          <li aria-hidden className={NAV_SEP}>
+            |
+          </li>
+          <li>
+            <a href="#agendar" className={NAV_LINK}>
+              {c.nav.contact}
+            </a>
+          </li>
+        </ul>
+      </nav>
+      {/* Idioma: desde sm, separado por la misma barra. En móvil no cabe
+          junto a los enlaces y queda en el footer. */}
+      <span aria-hidden className={`hidden sm:inline ${NAV_SEP} md:ml-0.5`}>
+        |
+      </span>
+      <LangSwitch
+        lang={lang}
+        label={c.nav.langLabel}
+        className="hidden sm:flex !font-satoshi !text-[15px] !font-medium !tracking-normal md:!text-[16px]"
+      />
     </SiteNav>
   );
 }
@@ -640,18 +662,19 @@ export function FinalCta({ c, lang }: SectionProps) {
           <CtaButton tipo="whatsapp" seccion="final" label={f.ctaWhatsapp} size="lg" variant="outlineLight" />
         </>
       }
-      footer={<ReynoFooter c={c} lang={lang} />}
+      footer={<StudioFooter c={c} lang={lang} />}
     />
   );
 }
 
-function ReynoFooter({ c, lang }: SectionProps) {
+function StudioFooter({ c, lang }: SectionProps) {
   const year = new Date().getFullYear();
   return (
         <footer className="mt-24 border-t border-white/15 pt-8 text-[14px] text-white/65">
           <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
+            {/* El SVG es negro: invert lo pasa a blanco sobre el fondo oscuro. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/reyno-logo-white.svg" alt="Reyno Studio" width={172} height={47} className="h-[24px] w-auto" />
+            <img {...WORDMARK} alt={WORDMARK.alt} className="h-[20px] w-auto invert md:h-[24px]" />
             <a href={`mailto:${c.contact.email}`} className={FOOTER_LINK}>
               {c.contact.email}
             </a>

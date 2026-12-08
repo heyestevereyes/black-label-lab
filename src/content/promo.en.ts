@@ -13,11 +13,11 @@ import { CONTACT_EMAIL, SOCIAL_LINKS, WHATSAPP_URL } from "@/data/site";
 import { promo, type PromoContent } from "./promo";
 
 const WHATSAPP_MESSAGE =
-  "Hi, I saw Reyno's website and I'm interested in a branding or website project.";
+  "Hi, I saw Lucky Mob's website and I'm interested in a branding or website project.";
 
 export const promoEn: PromoContent = {
   meta: {
-    title: "Branding and websites for businesses ready to grow | Reyno Studio",
+    title: "Branding and websites for businesses ready to grow | Lucky Mob",
     description:
       "Strategic brand design and websites for businesses ready to grow. Fixed pricing, a clear process and real attention to detail. Book a 15 minute call.",
     // English share image, 1200 x 630.
@@ -33,13 +33,14 @@ export const promoEn: PromoContent = {
   },
 
   nav: {
-    cta: "Book a call",
+    label: "Main",
+    work: "Work",
+    contact: "Contact",
     langLabel: "Language",
-    ctaWhatsapp: "Message us on WhatsApp",
   },
 
   hero: {
-    eyebrow: "Reyno Studio · Branding and Websites",
+    eyebrow: "Lucky Mob · Branding and Websites",
     title: "Your brand should look as good as what you *sell.*",
     subtitle:
       "Strategic brand design and websites for businesses ready to grow. Every project is handled up close, with strategy, attention to detail and a clear process from start to finish.",
@@ -47,11 +48,11 @@ export const promoEn: PromoContent = {
     ctaWhatsapp: "Message us on WhatsApp",
     trust:
       "Over 10 years building brands and digital products for fintech, healthcare, retail and food.",
-    reelLabel: "Reyno Studio project reel",
+    reelLabel: "Lucky Mob project reel",
   },
 
   logos: {
-    title: "Brands that already trust Reyno",
+    title: "Brands that already trust Lucky Mob",
     items: promo.logos.items,
   },
 
@@ -74,8 +75,8 @@ export const promoEn: PromoContent = {
     ],
     mockups: {
       call: {
-        title: "Call with Reyno · 15 min",
-        avatar: "R",
+        title: "Lucky Mob · 15 min",
+        avatar: "LM",
         subtitle: "Pick a time",
         times: ["10:00", "12:30", "16:00"],
         selected: 1,
@@ -102,7 +103,7 @@ export const promoEn: PromoContent = {
 
   services: {
     eyebrow: "Services",
-    title: "What Reyno does for *your business.*",
+    title: "What Lucky Mob does for *your business.*",
     cta: "Let's talk",
     includesLabel: "Includes",
     items: [
@@ -146,7 +147,7 @@ export const promoEn: PromoContent = {
   },
 
   benefits: {
-    eyebrow: "Why work with Reyno",
+    eyebrow: "Why work with Lucky Mob",
     title: "Serious design, *personal* service.",
     items: [
       {
@@ -206,10 +207,10 @@ export const promoEn: PromoContent = {
 
   about: {
     eyebrow: "About",
-    title: "Hi, I'm *Esteve,* founder of Reyno.",
-    text: "I've spent over 10 years designing brands and digital products. I was Art Director at Kapital and designed clinical platforms at Oracle Health. I founded Reyno to work on a few projects at a time and give each one the attention it deserves.",
+    title: "Hi, I'm *Esteve,* founder of Lucky Mob.",
+    text: "I've spent over 10 years designing brands and digital products. I was Art Director at Kapital and designed clinical platforms at Oracle Health. I founded Lucky Mob to work on a few projects at a time and give each one the attention it deserves.",
     photo: promo.about.photo,
-    photoAlt: "Esteve Reyes, founder of Reyno Studio",
+    photoAlt: "Esteve Reyes, founder of Lucky Mob",
     photoPlaceholder: promo.about.photoPlaceholder,
   },
 
@@ -220,21 +221,21 @@ export const promoEn: PromoContent = {
     items: [
       {
         quote:
-          "I came in with a bakery and no name. Reyno guided me from naming to the full identity, and achieved something I couldn't put into words: a brand that feels elegant but warm, like my own kitchen. My customers recognize it and remember it.",
+          "I came in with a bakery and no name. Lucky Mob guided me from naming to the full identity, and achieved something I couldn't put into words: a brand that feels elegant but warm, like my own kitchen. My customers recognize it and remember it.",
         name: "Aranza Sorchini",
         role: "Founder",
         brand: "Terronella",
       },
       {
         quote:
-          "We had a catalog of over 90 products in a PDF and quoted everything by hand. Reyno designed a platform where customers build their order and the quote comes straight to us on WhatsApp. We respond faster and look far more professional.",
+          "We had a catalog of over 90 products in a PDF and quoted everything by hand. Lucky Mob designed a platform where customers build their order and the quote comes straight to us on WhatsApp. We respond faster and look far more professional.",
         name: "Germán",
         role: "Sales Director",
         brand: "Dekora",
       },
       {
         quote:
-          "Reyno redesigned our entire online store and integrated real time card pricing. Since launch, our sales are up almost 30%. They understood the business before designing a single screen.",
+          "Lucky Mob redesigned our entire online store and integrated real time card pricing. Since launch, our sales are up almost 30%. They understood the business before designing a single screen.",
         name: "Santiago",
         role: "CEO",
         brand: "Reino de Magos",
@@ -265,7 +266,7 @@ export const promoEn: PromoContent = {
         a: "Each stage includes the rounds of revisions defined in your proposal.",
       },
       {
-        q: "What platforms does Reyno work with?",
+        q: "What platforms does Lucky Mob work with?",
         a: "Shopify for online stores, and custom development when the project calls for it.",
       },
       {
@@ -273,8 +274,8 @@ export const promoEn: PromoContent = {
         a: "We train you to manage your website and stay available for support and improvements.",
       },
       {
-        q: "Does Reyno work with businesses outside Mexico?",
-        a: "Yes. Reyno works remotely with clients in Mexico and around the world.",
+        q: "Does Lucky Mob work with businesses outside Mexico?",
+        a: "Yes. Lucky Mob works remotely with clients in Mexico and around the world.",
       },
     ],
   },
@@ -287,7 +288,7 @@ export const promoEn: PromoContent = {
   },
 
   footer: {
-    rights: "Reyno Studio",
+    rights: "Lucky Mob",
     social: SOCIAL_LINKS,
     socialLabel: "Social media",
     privacy: { label: "Privacy notice", href: promo.footer.privacy.href },

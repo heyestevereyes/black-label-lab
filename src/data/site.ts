@@ -3,7 +3,7 @@
  * renders the brand name — root metadata, per-project page titles, etc.
  */
 
-export const SITE_NAME = "Reyno Studio";
+export const SITE_NAME = "Lucky Mob";
 
 /** Browser tab / <title> and social card headline. */
 export const SITE_TITLE = `${SITE_NAME} | Estudio de Diseño Estratégico`;
@@ -12,7 +12,7 @@ export const SITE_TITLE = `${SITE_NAME} | Estudio de Diseño Estratégico`;
 export const SITE_URL = "https://www.reyno-studio.com";
 
 export const SITE_DESCRIPTION =
-  "Reyno Studio es un estudio de diseño estratégico y producción creativa. Creamos estrategia, marca, sitio web y contenido cinemático para marcas que quieren vender más, no solo verse mejor.";
+  "Lucky Mob es un estudio de diseño estratégico y producción creativa. Creamos estrategia, marca, sitio web y contenido cinemático para marcas que quieren vender más, no solo verse mejor.";
 
 /**
  * Datos de contacto. Viven aquí y no en la API route para que el footer

@@ -16,11 +16,11 @@
 import { CONTACT_EMAIL, SOCIAL_LINKS, WHATSAPP_URL } from "@/data/site";
 
 const WHATSAPP_MESSAGE =
-  "Hola, vi la página de Reyno y me interesa un proyecto de branding o sitio web.";
+  "Hola, vi la página de Lucky Mob y me interesa un proyecto de branding o sitio web.";
 
 export const promo = {
   meta: {
-    title: "Branding y sitios web para negocios que quieren crecer | Reyno Studio",
+    title: "Branding y sitios web para negocios que quieren crecer | Lucky Mob",
     description:
       "Diseño estratégico de marca y sitios web para negocios que quieren crecer. Precio cerrado, proceso claro y atención al detalle. Agenda una llamada de 15 minutos.",
     // Imagen para compartir en redes, 1200 x 630.
@@ -37,14 +37,17 @@ export const promo = {
   },
 
   nav: {
-    cta: "Agenda una llamada",
+    // Enlaces de texto del header: Trabajo va a "Trabajo reciente" y
+    // Contacto al bloque final (llamada, WhatsApp y correo).
+    label: "Principal",
+    work: "Trabajo",
+    contact: "Contacto",
     // Nombre del selector de idioma para lectores de pantalla.
     langLabel: "Idioma",
-    ctaWhatsapp: "Escríbenos por WhatsApp",
   },
 
   hero: {
-    eyebrow: "Reyno Studio · Branding y Sitios Web",
+    eyebrow: "Lucky Mob · Branding y Sitios Web",
     title: "Tu marca merece verse tan bien como lo que *vendes.*",
     subtitle:
       "Diseño estratégico de marca y sitios web para negocios que quieren crecer. Cada proyecto se trabaja de cerca, con estrategia, atención al detalle y un proceso claro de principio a fin.",
@@ -52,11 +55,11 @@ export const promo = {
     ctaWhatsapp: "Escríbenos por WhatsApp",
     trust:
       "Más de 10 años creando marcas y productos digitales para fintech, salud, retail y gastronomía.",
-    reelLabel: "Reel de proyectos de Reyno Studio",
+    reelLabel: "Reel de proyectos de Lucky Mob",
   },
 
   logos: {
-    title: "Marcas que ya confiaron en Reyno",
+    title: "Marcas que ya confiaron en Lucky Mob",
     // Logos de clientes en /public/promo/logos/ (PNG con fondo transparente).
     // Se pintan todos del mismo gris y con un tamaño que iguala su peso
     // visual (ver Logos en sections.tsx).
@@ -96,8 +99,8 @@ export const promo = {
     // Textos de los mockups ilustrativos de cada tarjeta.
     mockups: {
       call: {
-        title: "Llamada con Reyno · 15 min", //  : "15 min" no se parte en dos líneas
-        avatar: "R", // inicial del círculo del calendario
+        title: "Lucky Mob · 15 min", //  : "15 min" no se parte en dos líneas
+        avatar: "LM", // iniciales del círculo del calendario
         subtitle: "Elige un horario",
         times: ["10:00", "12:30", "16:00"],
         selected: 1, // índice del horario marcado
@@ -125,7 +128,7 @@ export const promo = {
 
   services: {
     eyebrow: "Servicios",
-    title: "Lo que Reyno hace por *tu negocio.*",
+    title: "Lo que Lucky Mob hace por *tu negocio.*",
     cta: "Platiquemos",
     includesLabel: "Incluye",
     items: [
@@ -168,7 +171,7 @@ export const promo = {
   },
 
   benefits: {
-    eyebrow: "Por qué trabajar con Reyno",
+    eyebrow: "Por qué trabajar con Lucky Mob",
     title: "Diseño serio, trato *cercano.*",
     // icon: chat | compass | lock | checklist | key | heart (ver GlassIcon.tsx)
     items: [
@@ -237,11 +240,11 @@ export const promo = {
 
   about: {
     eyebrow: "Sobre mí",
-    title: "Hola, soy *Esteve,* fundador de Reyno.",
-    text: "Llevo más de 10 años diseñando marcas y productos digitales. Fui Art Director en Kapital y diseñé plataformas clínicas en Oracle Health. Fundé Reyno para trabajar con pocos proyectos a la vez y darle a cada uno la atención que merece.",
+    title: "Hola, soy *Esteve,* fundador de Lucky Mob.",
+    text: "Llevo más de 10 años diseñando marcas y productos digitales. Fui Art Director en Kapital y diseñé plataformas clínicas en Oracle Health. Fundé Lucky Mob para trabajar con pocos proyectos a la vez y darle a cada uno la atención que merece.",
     // Foto cuadrada de 1200 x 1200.
     photo: "/promo/esteve.jpg",
-    photoAlt: "Esteve Reyes, fundador de Reyno Studio",
+    photoAlt: "Esteve Reyes, fundador de Lucky Mob",
     photoPlaceholder: "TODO foto de Esteve",
   },
 
@@ -252,21 +255,21 @@ export const promo = {
     items: [
       {
         quote:
-          "Llegué con una repostería y sin nombre. Reyno me acompañó desde el naming hasta la identidad, y logró algo que yo no sabía explicar: una marca elegante pero cálida, que se siente como mi cocina. Mis clientes la reconocen y la recuerdan.",
+          "Llegué con una repostería y sin nombre. Lucky Mob me acompañó desde el naming hasta la identidad, y logró algo que yo no sabía explicar: una marca elegante pero cálida, que se siente como mi cocina. Mis clientes la reconocen y la recuerdan.",
         name: "Aranza Sorchini",
         role: "Fundadora",
         brand: "Terronella",
       },
       {
         quote:
-          "Teníamos un catálogo de más de 90 productos en PDF y cotizábamos todo a mano. Reyno nos diseñó una plataforma donde el cliente arma su pedido y la cotización nos llega directo por WhatsApp. Respondemos más rápido y nos vemos mucho más profesionales.",
+          "Teníamos un catálogo de más de 90 productos en PDF y cotizábamos todo a mano. Lucky Mob nos diseñó una plataforma donde el cliente arma su pedido y la cotización nos llega directo por WhatsApp. Respondemos más rápido y nos vemos mucho más profesionales.",
         name: "Germán",
         role: "Director Comercial",
         brand: "Dekora",
       },
       {
         quote:
-          "Reyno rediseñó toda nuestra tienda en línea e integró precios de cartas en tiempo real. Desde el lanzamiento vendemos casi 30% más. Entendió el negocio antes de diseñar una sola pantalla.",
+          "Lucky Mob rediseñó toda nuestra tienda en línea e integró precios de cartas en tiempo real. Desde el lanzamiento vendemos casi 30% más. Entendió el negocio antes de diseñar una sola pantalla.",
         name: "Santiago",
         role: "CEO",
         brand: "Reino de Magos",
@@ -297,7 +300,7 @@ export const promo = {
         a: "Cada etapa incluye rondas de revisión definidas en la propuesta.",
       },
       {
-        q: "¿Con qué plataformas trabaja Reyno?",
+        q: "¿Con qué plataformas trabaja Lucky Mob?",
         a: "Shopify para tiendas en línea, y desarrollo a la medida cuando el proyecto lo pide.",
       },
       {
@@ -305,8 +308,8 @@ export const promo = {
         a: "Te capacitamos para administrar tu sitio y seguimos disponibles para soporte y mejoras.",
       },
       {
-        q: "¿Reyno trabaja con negocios de otras ciudades?",
-        a: "Sí, Reyno trabaja de forma remota con clientes en todo México y el extranjero.",
+        q: "¿Lucky Mob trabaja con negocios de otras ciudades?",
+        a: "Sí, Lucky Mob trabaja de forma remota con clientes en todo México y el extranjero.",
       },
     ],
   },
@@ -319,7 +322,7 @@ export const promo = {
   },
 
   footer: {
-    rights: "Reyno Studio",
+    rights: "Lucky Mob",
     // Redes de src/data/site.ts.
     social: SOCIAL_LINKS,
     socialLabel: "Redes sociales",

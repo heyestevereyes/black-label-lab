@@ -8,8 +8,8 @@
  *  - Search for "TODO" to see what is still missing.
  *
  * This page is for recruiters and hiring managers, so it talks about
- * Esteve in first person and about product work, not about Reyno's
- * services. Reyno appears only as a line in the experience section.
+ * Esteve in first person and about product work, not about Lucky Mob's
+ * services. Lucky Mob appears only as a line in the experience section.
  */
 
 export const portfolio = {
@@ -268,7 +268,7 @@ export const portfolio = {
         text: "Led brand, UX for the B2B banking platform and the marketing communication system.",
       },
       {
-        company: "Reyno Studio",
+        company: "Lucky Mob",
         role: "Founder, Brand and Product Designer",
         period: "2017 to present",
         text: "Independent studio designing brands, websites and digital products for clients in Mexico and abroad.",
