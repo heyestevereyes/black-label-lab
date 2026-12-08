@@ -1,77 +1,57 @@
 /**
- * Todo el texto visible de la landing en español (/). La versión en
- * inglés (/en) vive en promo.en.ts y debe tener la misma forma
- * (PromoContent, al final de este archivo).
+ * All visible copy of the Lucky Mob site (home "/" and studio "/studio").
+ * The site is English only.
  *
- * Se edita aquí sin tocar componentes. Reglas del brief:
- *  - Solo español.
- *  - Sin guiones largos ni guiones como separadores en texto visible.
- *  - El precio aparece solo en `services.priceNote` y en el FAQ.
- *
- * Énfasis: la palabra o frase entre asteriscos (*así*) se pinta en serif
- * itálica, como acento visual del titular. Funciona en los títulos.
- *
- * Busca "TODO" en este archivo para ver lo que falta completar.
+ * Rules:
+ *  - No em dashes or dashes as separators in visible text.
+ *  - Price only appears in `services.priceNote` and in the FAQ.
+ *  - Words between asterisks (*like this*) are the headline accent; on
+ *    Lucky Mob they render in the same Satoshi as the rest of the title.
  */
 import { CONTACT_EMAIL, SOCIAL_LINKS, WHATSAPP_URL } from "@/data/site";
 
 const WHATSAPP_MESSAGE =
-  "Hola, vi la página de Lucky Mob y me interesa un proyecto de branding o sitio web.";
+  "Hi, I saw Lucky Mob's website and I'm interested in a branding or website project.";
 
 export const promo = {
   meta: {
-    title: "Branding y sitios web para negocios que quieren crecer | Lucky Mob",
-    // Título de /estudio (la página con todo lo que no es el grid).
-    studioTitle: "Estudio | Lucky Mob",
+    title: "Branding and websites for businesses ready to grow | Lucky Mob",
+    studioTitle: "Studio | Lucky Mob",
     description:
-      "Diseño estratégico de marca y sitios web para negocios que quieren crecer. Precio cerrado, proceso claro y atención al detalle. Agenda una llamada de 15 minutos.",
-    // Imagen para compartir en redes, 1200 x 630.
-    ogImage: "/promo/og.jpg",
+      "Strategic brand design and websites for businesses ready to grow. Fixed pricing, a clear process and real attention to detail. Book a 15 minute call.",
+    // English share image, 1200 x 630.
+    ogImage: "/promo/og-en.jpg",
   },
 
   contact: {
-    // Evento de Cal.com que ya usa el sitio. TODO: confirmar que dura 15
-    // minutos o crear uno de 15 y pegar aquí su enlace.
+    // TODO: same Cal.com event as the Spanish version. Create an English
+    // event if you want the booking page in English too.
     calendarUrl: "https://cal.com/esteve-reyes-cgtomq/tengo-un-proyecto-nuevo",
-    // Número de src/data/site.ts con el mensaje prellenado.
     whatsappUrl: `${WHATSAPP_URL}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`,
     email: CONTACT_EMAIL,
   },
 
   nav: {
-    // Enlaces de texto del header: Trabajo va a "Trabajo reciente" y
-    // Contacto al bloque final (llamada, WhatsApp y correo).
-    label: "Principal",
-    work: "Trabajo",
-    contact: "Contacto",
-    // Nombre del selector de idioma para lectores de pantalla.
-    langLabel: "Idioma",
+    label: "Main",
+    work: "Work",
+    contact: "Contact",
+    langLabel: "Language",
   },
 
   hero: {
-    eyebrow: "Lucky Mob · Branding y Sitios Web",
-    title: "Tu marca merece verse tan bien como lo que *vendes.*",
+    eyebrow: "Lucky Mob · Branding and Websites",
+    title: "Your brand should look as good as what you *sell.*",
     subtitle:
-      "Diseño estratégico de marca y sitios web para negocios que quieren crecer. Cada proyecto se trabaja de cerca, con estrategia, atención al detalle y un proceso claro de principio a fin.",
-    ctaCall: "Agenda una llamada de 15 min",
-    ctaWhatsapp: "Escríbenos por WhatsApp",
+      "Strategic brand design and websites for businesses ready to grow. Every project is handled up close, with strategy, attention to detail and a clear process from start to finish.",
+    ctaCall: "Book a 15 min call",
+    ctaWhatsapp: "Message us on WhatsApp",
     trust:
-      "Más de 10 años creando marcas y productos digitales para fintech, salud, retail y gastronomía.",
-    reelLabel: "Reel de proyectos de Lucky Mob",
+      "Over 10 years building brands and digital products for fintech, healthcare, retail and food.",
+    reelLabel: "Lucky Mob project reel",
   },
 
   logos: {
-    title: "Marcas que ya confiaron en Lucky Mob",
-    // Logos de clientes en /public/promo/logos/ (PNG con fondo transparente).
-    // Se pintan todos del mismo gris y con un tamaño que iguala su peso
-    // visual (ver Logos en sections.tsx).
-    //
-    // ink: qué parte del recuadro del PNG ocupa el logo (0 a 1). Un logo
-    // macizo como PSD pesa más que uno de trazo fino como Terronella con el
-    // mismo tamaño, y este dato lo compensa. Si se agrega un logo y no se
-    // mide, 0.5 funciona como valor neutro.
-    //
-    // scale: ajuste fino a ojo sobre el cálculo (1 = sin cambio).
+    title: "Brands that already trust Lucky Mob",
     items: [
       { name: "Reino de Magos", src: "/promo/logos/reino-de-magos.png", ink: 0.64, scale: 1.12 },
       { name: "Dekora", src: "/promo/logos/dekora.png", ink: 0.49, scale: 1 },
@@ -82,196 +62,190 @@ export const promo = {
   },
 
   steps: {
-    eyebrow: "Cómo funciona",
-    title: "Tres pasos, *cero sorpresas.*",
+    eyebrow: "How it works",
+    title: "Three steps, *zero surprises.*",
     items: [
       {
-        title: "Platicamos.",
-        text: "Una llamada de 15 minutos para entender tu negocio, tus metas y lo que necesitas.",
+        title: "We talk.",
+        text: "A 15 minute call to understand your business, your goals and what you need.",
       },
       {
-        title: "Recibes una propuesta clara.",
-        text: "Alcance, tiempos y precio cerrado. Sin letras chiquitas.",
+        title: "You get a clear proposal.",
+        text: "Scope, timeline and a fixed price. No fine print.",
       },
       {
-        title: "Diseñamos y entregamos.",
-        text: "Trabajamos por etapas con revisiones incluidas, hasta que tu marca quede lista para salir.",
+        title: "We design and deliver.",
+        text: "We work in stages with revisions included, until your brand is ready to launch.",
       },
     ],
-    // Textos de los mockups ilustrativos de cada tarjeta.
     mockups: {
       call: {
-        title: "Lucky Mob · 15 min", //  : "15 min" no se parte en dos líneas
-        avatar: "LM", // iniciales del círculo del calendario
-        subtitle: "Elige un horario",
+        title: "Lucky Mob · 15 min",
+        avatar: "LM",
+        subtitle: "Pick a time",
         times: ["10:00", "12:30", "16:00"],
-        selected: 1, // índice del horario marcado
-        button: "Confirmar",
-        whatsapp: "Hola, me interesa un sitio web",
+        selected: 1,
+        button: "Confirm",
+        whatsapp: "Hi, I'm interested in a website",
         whatsappTime: "11:42",
       },
       proposal: {
-        label: "Propuesta",
-        title: "Propuesta · Branding + Sitio web",
-        scopeLabel: "Alcance",
-        scope: ["Estrategia de marca", "Identidad visual", "Sitio web en Shopify"],
-        timelineLabel: "Etapas",
-        timeline: ["Marca", "Sitio", "Lanzamiento"],
-        tag: "Precio cerrado",
+        label: "Proposal",
+        title: "Proposal · Branding + Website",
+        scopeLabel: "Scope",
+        scope: ["Brand strategy", "Visual identity", "Shopify website"],
+        timelineLabel: "Stages",
+        timeline: ["Brand", "Website", "Launch"],
+        tag: "Fixed price",
       },
-      // Pantallas reales del portafolio (recortes en /public/promo/steps).
       delivery: {
-        back: { src: "/promo/steps/rdm-smallthumbnail.png", alt: "Sitio de Reino de Magos" },
-        middle: { src: "/promo/steps/kapital-dashboard.jpg", alt: "Dashboard de Kapital" },
-        phone: { src: "/promo/steps/forte-smallthumb.png", alt: "Sitio de Forte Fitness en móvil" },
+        back: { src: "/promo/steps/rdm-smallthumbnail.png", alt: "Reino de Magos website" },
+        middle: { src: "/promo/steps/kapital-dashboard.jpg", alt: "Kapital dashboard" },
+        phone: { src: "/promo/steps/forte-smallthumb.png", alt: "Forte Fitness website on mobile" },
       },
     },
   },
 
   services: {
-    eyebrow: "Servicios",
-    title: "Lo que Lucky Mob hace por *tu negocio.*",
-    cta: "Platiquemos",
-    includesLabel: "Incluye",
+    eyebrow: "Services",
+    title: "What Lucky Mob does for *your business.*",
+    cta: "Let's talk",
+    includesLabel: "Includes",
     items: [
       {
         title: "Branding",
-        lead: "Una identidad que se reconoce y se recuerda.",
+        lead: "An identity people recognize and remember.",
         includes: [
-          "Estrategia de marca",
-          "Logotipo y variantes",
-          "Paleta y tipografía",
-          "Aplicaciones clave",
-          "Manual de marca",
+          "Brand strategy",
+          "Logo and variations",
+          "Color palette and typography",
+          "Key applications",
+          "Brand guidelines",
         ],
         featured: false,
         badge: "",
       },
       {
-        title: "Sitio web",
-        lead: "Un sitio que explica, convence y vende.",
+        title: "Website",
+        lead: "A website that explains, persuades and sells.",
         includes: [
-          "Estrategia y estructura",
-          "Diseño UX/UI",
-          "Desarrollo en Shopify o a la medida",
-          "Versión móvil",
-          "SEO base",
-          "Capacitación",
+          "Strategy and structure",
+          "UX/UI design",
+          "Shopify or custom development",
+          "Mobile version",
+          "Basic SEO",
+          "Training",
         ],
         featured: false,
         badge: "",
       },
       {
-        title: "Branding + Sitio web",
-        lead: "Todo listo para lanzar o relanzar tu negocio, con una sola visión de principio a fin.",
-        includes: ["Todo lo de Branding", "Todo lo de Sitio web"],
+        title: "Branding + Website",
+        lead: "Everything you need to launch or relaunch your business, with one vision from start to finish.",
+        includes: ["Everything in Branding", "Everything in Website"],
         featured: true,
-        badge: "Completo",
+        badge: "Complete",
       },
     ],
-    priceNote: "Proyectos de branding y sitio web desde $10,000 MXN.",
+    // TODO: confirm the English price (see the FAQ too).
+    priceNote: "Branding and website projects starting at $600 USD.",
   },
 
   benefits: {
-    eyebrow: "Por qué trabajar con Lucky Mob",
-    title: "Diseño serio, trato *cercano.*",
-    // icon: chat | compass | lock | checklist | key | heart (ver GlassIcon.tsx)
+    eyebrow: "Why work with Lucky Mob",
+    title: "Serious design, *personal* service.",
     items: [
       {
         icon: "chat",
-        title: "Trato directo con el fundador.",
-        text: "Hablas con quien diseña tu proyecto, no con un ejecutivo de cuenta.",
+        title: "Work directly with the founder.",
+        text: "You talk to the person designing your project, not an account manager.",
       },
       {
         icon: "compass",
-        title: "Estrategia antes que estética.",
-        text: "Cada decisión de diseño responde a un objetivo de tu negocio.",
+        title: "Strategy before aesthetics.",
+        text: "Every design decision serves a goal for your business.",
       },
       {
         icon: "lock",
-        title: "Precio cerrado.",
-        text: "Sabes cuánto vas a invertir desde el inicio.",
+        title: "Fixed price.",
+        text: "You know exactly what you'll invest from day one.",
       },
       {
         icon: "checklist",
-        title: "Proceso claro.",
-        text: "Sabes en qué etapa va tu proyecto en todo momento.",
+        title: "Clear process.",
+        text: "You always know what stage your project is in.",
       },
       {
         icon: "key",
-        title: "Todo es tuyo.",
-        text: "Archivos, código y derechos de uso. Sin rentas ni candados.",
+        title: "You own everything.",
+        text: "Files, code and usage rights. No rentals, no lock in.",
       },
       {
         icon: "heart",
-        title: "Acompañamiento real.",
-        text: "Te capacitamos para usar tu sitio y seguimos disponibles después de la entrega.",
+        title: "Real support.",
+        text: "We train you to run your website and stay available after launch.",
       },
     ],
   },
 
   work: {
-    eyebrow: "Trabajo reciente",
-    title: "Proyectos que hablan *por sí solos.*",
-    // Slugs de src/data/projects.ts, en este orden.
+    eyebrow: "Recent work",
+    title: "Projects that speak *for themselves.*",
     slugs: ["reino-de-magos", "kapital", "forte-fitness", "aeric"],
-    // Portada a usar en vez de la del catálogo. Reino de Magos la necesita:
-    // su cardImage es el primer cuadro (morado liso) de su video y su
-    // mainImage (main.png) ya no existe en disco.
+    // Cover to use instead of the catalog one. Reino de Magos needs it: its
+    // cardImage is the first (plain purple) frame of its video.
     imageOverrides: {
       "reino-de-magos": "/proyectos/ReinoDeMagos/gallery-10.jpg",
     } as Record<string, string>,
-    // Las tarjetas abren un lightbox dentro de la landing (WorkGallery.tsx).
-    // Nombre, tipo, descripción e imágenes salen de src/data/projects.ts.
-    cardCta: "Ver proyecto",
+    cardCta: "View project",
     lightbox: {
-      label: "Proyecto",
-      close: "Cerrar",
-      prev: "Proyecto anterior",
-      next: "Proyecto siguiente",
-      of: "de",
-      videoLabel: "Video del proyecto",
-      imageAlt: "imagen", // "Kapital, imagen 3 de 8"
-      ctaTitle: "¿Quieres algo así para *tu marca?*",
-      ctaText: "Agenda una llamada de 15 minutos y platiquemos de tu proyecto.",
-      ctaCall: "Agenda una llamada de 15 min",
-      ctaWhatsapp: "Escríbenos por WhatsApp",
-      nextProject: "Siguiente proyecto",
+      label: "Project",
+      close: "Close",
+      prev: "Previous project",
+      next: "Next project",
+      of: "of",
+      videoLabel: "Project video",
+      imageAlt: "image", // "Kapital, image 3 of 8"
+      ctaTitle: "Want something like this for *your brand?*",
+      ctaText: "Book a 15 minute call and let's talk about your project.",
+      ctaCall: "Book a 15 min call",
+      ctaWhatsapp: "Message us on WhatsApp",
+      nextProject: "Next project",
     },
   },
 
   about: {
-    eyebrow: "Sobre mí",
-    title: "Hola, soy *Esteve,* fundador de Lucky Mob.",
-    text: "Llevo más de 10 años diseñando marcas y productos digitales. Fui Art Director en Kapital y diseñé plataformas clínicas en Oracle Health. Fundé Lucky Mob para trabajar con pocos proyectos a la vez y darle a cada uno la atención que merece.",
-    // Foto cuadrada de 1200 x 1200.
+    eyebrow: "About",
+    title: "Hi, I'm *Esteve,* founder of Lucky Mob.",
+    text: "I've spent over 10 years designing brands and digital products. I was Art Director at Kapital and designed clinical platforms at Oracle Health. I founded Lucky Mob to work on a few projects at a time and give each one the attention it deserves.",
     photo: "/promo/esteve.jpg",
-    photoAlt: "Esteve Reyes, fundador de Lucky Mob",
-    photoPlaceholder: "TODO foto de Esteve",
+    photoAlt: "Esteve Reyes, founder of Lucky Mob",
+    // Shown only if photo is empty.
+    photoPlaceholder: "Photo of Esteve",
   },
 
   testimonials: {
-    eyebrow: "Testimonios",
-    title: "Lo que dicen *nuestros clientes.*",
-    // Testimonios aprobados por cada cliente.
+    eyebrow: "Testimonials",
+    title: "What our *clients* say.",
+    // English translations of the testimonials approved in Spanish.
     items: [
       {
         quote:
-          "Llegué con una repostería y sin nombre. Lucky Mob me acompañó desde el naming hasta la identidad, y logró algo que yo no sabía explicar: una marca elegante pero cálida, que se siente como mi cocina. Mis clientes la reconocen y la recuerdan.",
+          "I came in with a bakery and no name. Lucky Mob guided me from naming to the full identity, and achieved something I couldn't put into words: a brand that feels elegant but warm, like my own kitchen. My customers recognize it and remember it.",
         name: "Aranza Sorchini",
-        role: "Fundadora",
+        role: "Founder",
         brand: "Terronella",
       },
       {
         quote:
-          "Teníamos un catálogo de más de 90 productos en PDF y cotizábamos todo a mano. Lucky Mob nos diseñó una plataforma donde el cliente arma su pedido y la cotización nos llega directo por WhatsApp. Respondemos más rápido y nos vemos mucho más profesionales.",
+          "We had a catalog of over 90 products in a PDF and quoted everything by hand. Lucky Mob designed a platform where customers build their order and the quote comes straight to us on WhatsApp. We respond faster and look far more professional.",
         name: "Germán",
-        role: "Director Comercial",
+        role: "Sales Director",
         brand: "Dekora",
       },
       {
         quote:
-          "Lucky Mob rediseñó toda nuestra tienda en línea e integró precios de cartas en tiempo real. Desde el lanzamiento vendemos casi 30% más. Entendió el negocio antes de diseñar una sola pantalla.",
+          "Lucky Mob redesigned our entire online store and integrated real time card pricing. Since launch, our sales are up almost 30%. They understood the business before designing a single screen.",
         name: "Santiago",
         role: "CEO",
         brand: "Reino de Magos",
@@ -280,47 +254,47 @@ export const promo = {
   },
 
   faq: {
-    eyebrow: "Preguntas frecuentes",
-    title: "Lo que *siempre* nos preguntan.",
-    asideTitle: "¿Tienes otra pregunta?",
-    asideText: "Pregúntanos directo. Te responde el fundador, no un bot.",
+    eyebrow: "FAQ",
+    title: "What people *always* ask us.",
+    asideTitle: "Have another question?",
+    asideText: "Ask us directly. The founder answers, not a bot.",
     items: [
       {
-        q: "¿Cuánto cuesta un proyecto?",
-        a: "Los proyectos de branding y sitio web empiezan desde $10,000 MXN. El precio final depende del alcance y lo conoces antes de empezar.",
+        q: "How much does a project cost?",
+        a: "Branding and website projects start at $600 USD. The final price depends on scope, and you'll know it before we begin.",
       },
       {
-        q: "¿Cuánto tiempo tarda?",
-        a: "Depende del proyecto. En la propuesta te compartimos un calendario con fechas por etapa.",
+        q: "How long does it take?",
+        a: "It depends on the project. Your proposal includes a timeline with dates for each stage.",
       },
       {
-        q: "¿Cómo son los pagos?",
-        a: "Normalmente un anticipo para arrancar y el resto contra entrega. Podemos ajustarlo según el proyecto.",
+        q: "How do payments work?",
+        a: "Usually a deposit to get started and the balance on delivery. We can adjust this to fit the project.",
       },
       {
-        q: "¿Cuántas revisiones incluye?",
-        a: "Cada etapa incluye rondas de revisión definidas en la propuesta.",
+        q: "How many revisions are included?",
+        a: "Each stage includes the rounds of revisions defined in your proposal.",
       },
       {
-        q: "¿Con qué plataformas trabaja Lucky Mob?",
-        a: "Shopify para tiendas en línea, y desarrollo a la medida cuando el proyecto lo pide.",
+        q: "What platforms does Lucky Mob work with?",
+        a: "Shopify for online stores, and custom development when the project calls for it.",
       },
       {
-        q: "¿Qué pasa después de la entrega?",
-        a: "Te capacitamos para administrar tu sitio y seguimos disponibles para soporte y mejoras.",
+        q: "What happens after delivery?",
+        a: "We train you to manage your website and stay available for support and improvements.",
       },
       {
-        q: "¿Lucky Mob trabaja con negocios de otras ciudades?",
-        a: "Sí, Lucky Mob trabaja de forma remota con clientes en todo México y el extranjero.",
+        q: "Does Lucky Mob work with businesses outside Mexico?",
+        a: "Yes. Lucky Mob works remotely with clients in Mexico and around the world.",
       },
     ],
   },
 
   final: {
-    title: "Veamos si hacemos *buen equipo.*",
-    subtitle: "Agenda una llamada de 15 minutos. Sin compromiso y sin presión.",
-    ctaCall: "Agenda una llamada",
-    ctaWhatsapp: "Escríbenos por WhatsApp",
+    title: "We're ready to work on your project.",
+    subtitle: "Book a 15 minute call. No pressure, no commitment.",
+    ctaCall: "Book a call",
+    ctaWhatsapp: "Message us on WhatsApp",
   },
 
   // "What we do" (home, entre el contacto y el footer). En inglés en los dos
@@ -354,16 +328,14 @@ export const promo = {
 
   footer: {
     rights: "Lucky Mob",
-    // Redes de src/data/site.ts.
     social: SOCIAL_LINKS,
-    socialLabel: "Redes sociales",
-    // TODO: crear la página del aviso de privacidad y poner aquí su ruta.
-    // Mientras `href` esté vacío se muestra el texto sin enlace.
-    privacy: { label: "Aviso de privacidad", href: "" },
+    socialLabel: "Social media",
+    // TODO: link to the privacy notice page when it exists.
+    privacy: { label: "Privacy notice", href: "" },
   },
 
   mobileBar: {
-    cta: "Escríbenos por WhatsApp",
+    cta: "Message us on WhatsApp",
   },
 } as const;
 
@@ -387,9 +359,8 @@ type Base = Widen<typeof promo>;
 type Benefit = Omit<Base["benefits"]["items"][number], "icon"> & { readonly icon: BenefitIcon };
 
 /**
- * Forma del contenido de la landing, la misma en los dos idiomas. Se deriva
- * de este archivo: si promo.en.ts no la cumple (falta o sobra una clave),
- * el build falla.
+ * Forma del contenido de la landing, derivada de `promo` con los textos
+ * como string. Las secciones la reciben como prop.
  */
 export type PromoContent = Omit<Base, "benefits"> & {
   readonly benefits: Omit<Base["benefits"], "items"> & { readonly items: readonly Benefit[] };

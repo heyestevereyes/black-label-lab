@@ -13,17 +13,16 @@ import { DOMAINS, normalizeHost, PORTFOLIO_URL, siteForHost } from "@/data/site"
     cualquier otra página             → /
     La landing de Reyno nunca se muestra aquí.
 
-  reyno-studio.com (landing)
+  reyno-studio.com (Lucky Mob, solo en inglés)
     /esteve-portfolio                 → https://www.estevereyes.com/
       (solo en los dominios de Reyno; en localhost y en las previews de
       Vercel se sirve directo para poder revisarlo)
     /promo y /promo/*                 → /
-    /es y cualquier /es/*             → /
-    /es/proyectos/kapital             → /#kapital   (abre el lightbox)
-    /en/proyectos/kapital             → /en#kapital
-    cualquier otra /en/*              → /en
-    /en y /en/studio                  → se sirven (home y estudio en inglés)
-    /estudio                          → se sirve (estudio en español)
+    /estudio, /en/studio, /es/estudio → /studio
+    /es/proyectos/kapital,
+    /en/proyectos/kapital             → /#kapital   (abre el lightbox)
+    /es, /en y cualquier otra /es/* o /en/*  → /
+    /, /studio                        → se sirven
 
   Si el proyecto no está en la landing, se va a la sección de trabajo
   (#proyectos). Se usa middleware y no redirects() de next.config porque
@@ -38,23 +37,23 @@ import { DOMAINS, normalizeHost, PORTFOLIO_URL, siteForHost } from "@/data/site"
 const LANDING_SLUGS: readonly string[] = promo.work.slugs;
 const PORTFOLIO_PATH = "/esteve-portfolio";
 
-/** Destino (ruta + hash) de una ruta vieja de Reyno, o null si no hay que redirigir. */
+/** Destino (ruta + hash) de una ruta vieja, o null si no hay que redirigir. */
 function reynoRedirect(pathname: string): string | null {
   if (pathname === "/promo" || pathname.startsWith("/promo/")) return "/";
+  if (pathname === "/estudio" || pathname === "/estudio/") return "/studio";
 
+  // Rutas con el prefijo de idioma del sitio anterior y de la versión ES/EN.
   const locale = pathname.match(/^\/(es|en)(?:\/(.*))?$/);
   if (!locale) return null;
 
-  const [, lang, rest = ""] = locale;
-  const base = lang === "en" ? "/en" : "/";
-  if (lang === "en" && (rest === "" || rest === "studio")) return null;
-
-  const project = rest.match(/^proyectos\/([^/]+)\/?$/);
+  const rest = (locale[2] ?? "").replace(/\/$/, "");
+  if (rest === "studio" || rest === "estudio") return "/studio";
+  const project = rest.match(/^proyectos\/([^/]+)$/);
   if (project) {
     const slug = decodeURIComponent(project[1]);
-    return `${base}#${LANDING_SLUGS.includes(slug) ? slug : "proyectos"}`;
+    return `/#${LANDING_SLUGS.includes(slug) ? slug : "proyectos"}`;
   }
-  return base;
+  return "/";
 }
 
 function redirect(request: NextRequest, target: string) {

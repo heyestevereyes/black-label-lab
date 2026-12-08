@@ -1,4 +1,8 @@
-import type { Locale } from "@/i18n/routing";
+/**
+ * Idiomas del catálogo. El sitio solo muestra inglés (`.en`); el catálogo
+ * conserva también el español de cada descripción y etiqueta.
+ */
+type Locale = "es" | "en";
 
 /** Valor con una variante por idioma. */
 export type Localized<T> = Record<Locale, T>;

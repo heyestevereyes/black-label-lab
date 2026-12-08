@@ -52,5 +52,5 @@ export const metadata: Metadata = {
 export const viewport = landingViewport;
 
 export default function PortfolioLayout({ children }: { children: ReactNode }) {
-  return <LandingDocument lang="en">{children}</LandingDocument>;
+  return <LandingDocument>{children}</LandingDocument>;
 }

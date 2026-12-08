@@ -1,9 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import type { PromoContent } from "@/content/promo";
-import type { Lang } from "@/content";
-import LangSwitch from "@/components/promo/LangSwitch";
-import { LANG_PATH, type LandingPageKind } from "@/content";
+import { PAGE_PATH, type LandingPageKind } from "@/content";
 import { projects } from "@/data/projects";
 import PixelMascot from "@/components/PixelMascot";
 import CtaButton from "@/components/promo/CtaButton";
@@ -33,7 +31,6 @@ const SECTION = "py-16 md:py-24";
 
 interface SectionProps {
   c: PromoContent;
-  lang: Lang;
 }
 
 /* ── Wordmark de Lucky Mob (public/luckymoblogo.svg, negro, 286x44). ──
@@ -72,8 +69,8 @@ const NAV_LINK =
   "promo-focus rounded px-1 py-1 font-satoshi text-[15px] font-medium text-[#141414]/70 transition-colors hover:text-ink md:text-[16px]";
 const NAV_SEP = "select-none font-satoshi text-[15px] text-[#141414]/25 md:text-[16px]";
 
-export function PromoNav({ c, lang, page = "home" }: SectionProps & { page?: LandingPageKind }) {
-  const home = LANG_PATH[lang];
+export function PromoNav({ c, page = "home" }: SectionProps & { page?: LandingPageKind }) {
+  const home = PAGE_PATH.home;
   // En la home el grid está justo abajo; desde el estudio, Trabajo regresa a la home.
   // Las dos páginas terminan con el bloque de contacto (#agendar).
   const workHref = page === "home" ? "#proyectos" : home;
@@ -102,14 +99,6 @@ export function PromoNav({ c, lang, page = "home" }: SectionProps & { page?: Lan
             </li>
           </ul>
         </nav>
-        <span aria-hidden className={NAV_SEP}>
-          |
-        </span>
-        <LangSwitch
-          lang={lang}
-          label={c.nav.langLabel}
-          className="flex !font-satoshi !text-[15px] !font-medium !tracking-normal md:!text-[16px]"
-        />
       </div>
     </header>
   );
@@ -437,7 +426,7 @@ export function GlassCards({ eyebrow, title, items }: { eyebrow: string; title: 
 }
 
 /* ── 6. Trabajo reciente ── */
-export function Work({ c, lang }: SectionProps) {
+export function Work({ c }: SectionProps) {
   const w = c.work;
   const items: LightboxProject[] = w.slugs
     .map((slug) => projects.find((p) => p.slug === slug))
@@ -445,8 +434,8 @@ export function Work({ c, lang }: SectionProps) {
     .map((p) => ({
       slug: p.slug,
       name: p.name,
-      type: p.tags[lang].join(" · "),
-      summary: shortSummary(p.description[lang]),
+      type: p.tags.en.join(" · "),
+      summary: shortSummary(p.description.en),
       cover: w.imageOverrides[p.slug] ?? p.cardImage ?? p.mainImage,
       items: lightboxItems(p),
     }));
@@ -671,36 +660,36 @@ export function FinalCtaView({ id, title, subtitle, actions, mascot = false, foo
 }
 
 /**
- * Bloque de contacto (#agendar). Con withFooter (estudio) el footer va
- * dentro del mismo bloque oscuro; sin él (home) el footer se pinta aparte
- * con SiteFooter, después de "What we do".
+ * Bloque de contacto (#agendar), al final de la home y del estudio. El
+ * footer va aparte (SiteFooter), a todo el ancho.
  */
-export function FinalCta({ c, lang, withFooter = true }: SectionProps & { withFooter?: boolean }) {
+export function FinalCta({ c }: SectionProps) {
   const f = c.final;
   return (
     <FinalCtaView
       id="agendar"
       title={f.title}
       subtitle={f.subtitle}
-      mascot
       actions={
         <>
           <CtaButton tipo="llamada" seccion="final" label={f.ctaCall} size="lg" variant="light" />
           <CtaButton tipo="whatsapp" seccion="final" label={f.ctaWhatsapp} size="lg" variant="outlineLight" />
         </>
       }
-      footer={withFooter ? <StudioFooter c={c} lang={lang} /> : null}
+      footer={null}
     />
   );
 }
 
-/** El footer solo, en su propio bloque oscuro (home), con el mismo gutter
+/** El footer en su propio bloque oscuro, a todo el ancho: el mismo gutter
     que el header, el grid y "What we do". */
-export function SiteFooter({ c, lang }: SectionProps) {
+export function SiteFooter({ c, mobileBar = false }: SectionProps & { mobileBar?: boolean }) {
   return (
     <div className="bg-ink text-white">
-      <div className={`${BLEED} pb-10 pt-10 md:pt-12`}>
-        <StudioFooter c={c} lang={lang} standalone />
+      {/* mobileBar: en móvil deja debajo el alto de la barra fija de WhatsApp,
+          dentro del fondo oscuro. */}
+      <div className={`${BLEED} pt-10 md:pb-10 md:pt-12 ${mobileBar ? "pb-[124px]" : "pb-10"}`}>
+        <StudioFooter c={c} standalone />
       </div>
     </div>
   );
@@ -752,7 +741,7 @@ export function WhatWeDo({ c }: SectionProps) {
   );
 }
 
-function StudioFooter({ c, lang, standalone = false }: SectionProps & { standalone?: boolean }) {
+function StudioFooter({ c, standalone = false }: SectionProps & { standalone?: boolean }) {
   const year = new Date().getFullYear();
   return (
         <footer className={`text-[14px] text-white/65 ${standalone ? "" : "mt-24 border-t border-white/15 pt-8"}`}>
@@ -787,7 +776,6 @@ function StudioFooter({ c, lang, standalone = false }: SectionProps & { standalo
               ) : (
                 <span>{c.footer.privacy.label}</span>
               )}
-              <LangSwitch lang={lang} label={c.nav.langLabel} tone="dark" className="flex" />
             </div>
           </div>
         </footer>

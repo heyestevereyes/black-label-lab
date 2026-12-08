@@ -6,13 +6,13 @@
 export const SITE_NAME = "Lucky Mob";
 
 /** Browser tab / <title> and social card headline. */
-export const SITE_TITLE = `${SITE_NAME} | Estudio de Diseño Estratégico`;
+export const SITE_TITLE = `${SITE_NAME} | Strategic Design Studio`;
 
 /** Dominio canónico. Alimenta og:url. */
 export const SITE_URL = "https://www.reyno-studio.com";
 
 export const SITE_DESCRIPTION =
-  "Lucky Mob es un estudio de diseño estratégico y producción creativa. Creamos estrategia, marca, sitio web y contenido cinemático para marcas que quieren vender más, no solo verse mejor.";
+  "Lucky Mob is a strategic design and creative production studio. We build strategy, brands, websites and cinematic content for brands that want to sell more, not just look better.";
 
 /**
  * Datos de contacto. Viven aquí y no en la API route para que el footer

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useLanding } from "@/components/promo/LandingContext";
+import { promo } from "@/content/promo";
 import ActionLink, { type ActionSize, type ActionVariant } from "@/components/promo/ActionLink";
 import { trackCTA, type CtaSeccion, type CtaTipo } from "@/lib/trackCTA";
 import { getUtm, withUtm } from "@/lib/utm";
@@ -31,8 +31,7 @@ export default function CtaButton({
   size = "md",
   className = "",
 }: CtaButtonProps) {
-  const { c, lang } = useLanding();
-  const base: string = tipo === "llamada" ? c.contact.calendarUrl : c.contact.whatsappUrl;
+  const base: string = tipo === "llamada" ? promo.contact.calendarUrl : promo.contact.whatsappUrl;
   const [href, setHref] = useState(base);
 
   useEffect(() => {
@@ -45,7 +44,7 @@ export default function CtaButton({
       external
       label={label}
       icon={tipo === "whatsapp" ? <WhatsAppIcon /> : <CalendarIcon />}
-      onClick={() => trackCTA(tipo, seccion, lang)}
+      onClick={() => trackCTA(tipo, seccion)}
       variant={variant}
       size={size}
       className={className}

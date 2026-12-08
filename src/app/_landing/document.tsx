@@ -6,15 +6,14 @@ import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
 import "./promo.css";
 import { SITE_NAME, SITE_URL } from "@/data/site";
-import { getPromo, type Lang } from "@/content";
+import { promo } from "@/content/promo";
 
 /*
-  Documento compartido de la landing en sus dos idiomas. El <html lang>
-  solo lo puede poner un layout raíz, así que cada idioma tiene el suyo:
-    src/app/(es)/layout.tsx → "/"   (lang="es")
-    src/app/(en)/layout.tsx → "/en" (lang="en")
-  y los dos usan este archivo: mismas fuentes, mismo CSS, metadatos por
-  idioma. La carpeta empieza con "_" para que Next no la tome como ruta.
+  Documento compartido por los dos sitios del proyecto, ambos en inglés:
+    src/app/(site)/layout.tsx      → Lucky Mob ("/" y "/studio")
+    src/app/(portfolio)/layout.tsx → el portafolio (estevereyes.com)
+  Mismas fuentes, mismo CSS y Analytics. La carpeta empieza con "_" para
+  que Next no la tome como ruta.
 */
 
 // Satoshi servida desde el propio sitio (licencia gratuita de Fontshare,
@@ -46,28 +45,20 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
-const URLS: Record<Lang, string> = { es: `${SITE_URL}/`, en: `${SITE_URL}/en` };
-const OG_LOCALE: Record<Lang, string> = { es: "es_MX", en: "en_US" };
-
-/** Metadatos de cada idioma, con hreflang entre los dos y x-default al español. */
-export function landingMetadata(lang: Lang): Metadata {
-  const c = getPromo(lang);
-  const other: Lang = lang === "es" ? "en" : "es";
+/** Metadatos del sitio de Lucky Mob (solo en inglés). Canonical: la home. */
+export function landingMetadata(): Metadata {
+  const c = promo;
   return {
     metadataBase: new URL(SITE_URL),
     title: c.meta.title,
     description: c.meta.description,
-    alternates: {
-      canonical: URLS[lang],
-      languages: { es: URLS.es, en: URLS.en, "x-default": URLS.es },
-    },
+    alternates: { canonical: `${SITE_URL}/` },
     openGraph: {
       title: c.meta.title,
       description: c.meta.description,
-      url: URLS[lang],
+      url: `${SITE_URL}/`,
       siteName: SITE_NAME,
-      locale: OG_LOCALE[lang],
-      alternateLocale: [OG_LOCALE[other]],
+      locale: "en_US",
       type: "website",
       images: [{ url: c.meta.ogImage, width: 1200, height: 630, alt: c.meta.title }],
     },
@@ -91,16 +82,14 @@ export const landingViewport: Viewport = {
  * .promo-plain-accent).
  */
 export function LandingDocument({
-  lang,
   serifAccent = true,
   children,
 }: {
-  lang: Lang;
   serifAccent?: boolean;
   children: ReactNode;
 }) {
   return (
-    <html lang={lang}>
+    <html lang="en">
       <body
         className={`${satoshi.variable} ${spaceMono.variable} ${instrumentSerif.variable} font-satoshi antialiased${
           serifAccent ? "" : " promo-plain-accent"
