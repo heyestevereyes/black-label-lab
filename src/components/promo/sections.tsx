@@ -656,7 +656,7 @@ export function FinalCtaView({ id, title, subtitle, actions, mascot = false, foo
   return (
     <section id={id} className="bg-ink text-white">
       <div className={`${CONTAINER} pb-10 pt-20 md:pt-28`}>
-        <div data-reveal className="flex flex-col items-center text-center">
+        <div data-reveal className={`flex flex-col items-center text-center ${footer ? "" : "pb-10 md:pb-16"}`}>
           {mascot && <span aria-hidden className="block"><PixelMascot size={72} /></span>}
           <h2 className={`m-0 ${mascot ? "mt-8 " : ""}max-w-[14ch] font-satoshi text-[clamp(40px,7vw,88px)] font-medium leading-[0.98] tracking-[-0.045em]`}>
             <Accented text={title} />
@@ -670,7 +670,12 @@ export function FinalCtaView({ id, title, subtitle, actions, mascot = false, foo
   );
 }
 
-export function FinalCta({ c, lang }: SectionProps) {
+/**
+ * Bloque de contacto (#agendar). Con withFooter (estudio) el footer va
+ * dentro del mismo bloque oscuro; sin él (home) el footer se pinta aparte
+ * con SiteFooter, después de "What we do".
+ */
+export function FinalCta({ c, lang, withFooter = true }: SectionProps & { withFooter?: boolean }) {
   const f = c.final;
   return (
     <FinalCtaView
@@ -684,15 +689,73 @@ export function FinalCta({ c, lang }: SectionProps) {
           <CtaButton tipo="whatsapp" seccion="final" label={f.ctaWhatsapp} size="lg" variant="outlineLight" />
         </>
       }
-      footer={<StudioFooter c={c} lang={lang} />}
+      footer={withFooter ? <StudioFooter c={c} lang={lang} /> : null}
     />
   );
 }
 
-function StudioFooter({ c, lang }: SectionProps) {
+/** El footer solo, en su propio bloque oscuro (home), con el mismo gutter
+    que el header, el grid y "What we do". */
+export function SiteFooter({ c, lang }: SectionProps) {
+  return (
+    <div className="bg-ink text-white">
+      <div className={`${BLEED} pb-10 pt-10 md:pt-12`}>
+        <StudioFooter c={c} lang={lang} standalone />
+      </div>
+    </div>
+  );
+}
+
+/* ── What we do (home) ──
+   Fondo claro con la retícula de puntos del sitio (.dot-grid). Eyebrow,
+   titular en mayúsculas y cinco filas separadas por líneas finas a todo el
+   ancho: número y título a la izquierda, descripción a la derecha (45%).
+   En móvil cada fila se apila: número y título arriba, descripción abajo. */
+const RULE = "border-[#141414]/15";
+
+export function WhatWeDo({ c }: SectionProps) {
+  const w = c.whatWeDo;
+  return (
+    <section id="what-we-do" className="dot-grid">
+      <div className={`${BLEED} py-16 md:py-24`}>
+        <p data-reveal className="m-0 font-mono text-[12px] font-bold uppercase tracking-[0.18em] text-muted">
+          {w.eyebrow}
+        </p>
+        <div data-reveal className={`mt-5 border-t ${RULE} pt-8 md:mt-6 md:pt-10`}>
+          {/* Dos líneas desde md: el tamaño sigue al ancho para que la primera
+              ("STRATEGY, INNOVATION, AND EXPRESSION") quepa completa. */}
+          <h2 className="m-0 font-satoshi text-[clamp(30px,4vw,72px)] font-bold uppercase leading-[0.95] tracking-[-0.035em] text-ink">
+            {w.title}
+          </h2>
+        </div>
+        <ol className={`m-0 mt-10 list-none border-t ${RULE} p-0 md:mt-16`}>
+          {w.items.map((item, i) => (
+            <li
+              key={item.title}
+              data-reveal
+              className={`grid gap-3 border-b ${RULE} py-7 md:grid-cols-[minmax(0,55fr)_minmax(0,45fr)] md:items-baseline md:gap-10 md:py-10`}
+            >
+              <div className="flex items-baseline gap-4 md:gap-6">
+                <span className="shrink-0 font-mono text-[12px] font-bold tracking-[0.08em] text-muted md:text-[13px]">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="m-0 font-satoshi text-[clamp(20px,2.1vw,30px)] font-bold uppercase leading-[1.05] tracking-[-0.01em] text-ink">
+                  {item.title}
+                </h3>
+              </div>
+              <p className="m-0 max-w-[54ch] text-[16px] leading-[1.5] text-muted md:text-[17px]">{item.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function StudioFooter({ c, lang, standalone = false }: SectionProps & { standalone?: boolean }) {
   const year = new Date().getFullYear();
   return (
-        <footer className="mt-24 border-t border-white/15 pt-8 text-[14px] text-white/65">
+        <footer className={`text-[14px] text-white/65 ${standalone ? "" : "mt-24 border-t border-white/15 pt-8"}`}>
           <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
             {/* El SVG es negro: invert lo pasa a blanco sobre el fondo oscuro. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}

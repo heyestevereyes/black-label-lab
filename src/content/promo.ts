@@ -323,6 +323,35 @@ export const promo = {
     ctaWhatsapp: "Escríbenos por WhatsApp",
   },
 
+  // "What we do" (home, entre el contacto y el footer). En inglés en los dos
+  // idiomas a propósito: así se pidió, tal cual.
+  whatWeDo: {
+    eyebrow: "WHAT WE DO",
+    title: "STRATEGY, INNOVATION, AND EXPRESSION BUILT FROM THE STREET UP.",
+    items: [
+      {
+        title: "CULTURAL INTELLIGENCE",
+        text: "Insight from real conversations, lived behavior, and the people shaping what's next.",
+      },
+      {
+        title: "BRAND STRATEGY",
+        text: "Positioning, story, architecture, and the hard choices that help a brand move with clarity and conviction.",
+      },
+      {
+        title: "INNOVATION",
+        text: "New products, occasions, and experiences shaped by real behavior, unmet needs, and emerging rituals.",
+      },
+      {
+        title: "IDENTITY & PACKAGING",
+        text: "Brand systems designed to work in hand, on shelf, on screen, and out in the real world.",
+      },
+      {
+        title: "CAMPAIGN & BRAND WORLDS",
+        text: "Campaigns, content, motion, and experiences people can see, feel, and step into.",
+      },
+    ],
+  },
+
   footer: {
     rights: "Lucky Mob",
     // Redes de src/data/site.ts.
