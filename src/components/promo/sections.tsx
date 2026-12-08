@@ -635,17 +635,27 @@ interface FinalCtaViewProps {
   title: string;
   subtitle: string;
   actions: ReactNode;
-  /** El pixel de Reyno arriba del título (solo la landing). */
+  /** El pixel arriba del título. */
   mascot?: boolean;
   footer: ReactNode;
+  /**
+   * center: centrado en el contenedor de 1280px (portafolio).
+   * left: alineado a la izquierda con el mismo margen que el header y el
+   * footer (Lucky Mob).
+   */
+  align?: "center" | "left";
 }
 
 /** Bloque oscuro final: título, botones y el footer debajo. */
-export function FinalCtaView({ id, title, subtitle, actions, mascot = false, footer }: FinalCtaViewProps) {
+export function FinalCtaView({ id, title, subtitle, actions, mascot = false, footer, align = "center" }: FinalCtaViewProps) {
+  const left = align === "left";
   return (
     <section id={id} className="bg-ink text-white">
-      <div className={`${CONTAINER} pb-10 pt-20 md:pt-28`}>
-        <div data-reveal className={`flex flex-col items-center text-center ${footer ? "" : "pb-10 md:pb-16"}`}>
+      <div className={`${left ? BLEED : CONTAINER} pb-10 pt-20 md:pt-28`}>
+        <div
+          data-reveal
+          className={`flex flex-col ${left ? "items-start text-left" : "items-center text-center"} ${footer ? "" : "pb-10 md:pb-16"}`}
+        >
           {mascot && <span aria-hidden className="block"><PixelMascot size={72} /></span>}
           <h2 className={`m-0 ${mascot ? "mt-8 " : ""}max-w-[14ch] font-satoshi text-[clamp(40px,7vw,88px)] font-medium leading-[0.98] tracking-[-0.045em]`}>
             <Accented text={title} />
@@ -670,6 +680,7 @@ export function FinalCta({ c }: SectionProps) {
       id="agendar"
       title={f.title}
       subtitle={f.subtitle}
+      align="left"
       actions={
         <>
           <CtaButton tipo="llamada" seccion="final" label={f.ctaCall} size="lg" variant="light" />
